@@ -1,0 +1,46 @@
+# Amazon FBA inventory rules the planner works inside (US marketplace).
+#
+# Checked on 2026-12-25 against the sources listed in
+# docs/fba-inventory-rules.md. Amazon changes these every year: confirm the
+# rates in Seller Central for your own size tier and category before using
+# the dollar figures. Rates below are for standard-size, non-apparel items.
+
+marketplace: US
+checked_on: 2026-12-25
+
+low_inventory_level:
+  threshold_days: 28           # fee risk when days of supply fall below this
+
+storage:
+  snapshot_day: 15             # day of month used to price aged stock in this model
+  schedules:
+    # Until 31 Jan 2027: base monthly storage fee + aged inventory surcharge,
+    # shown here added together, per cubic foot per month.
+    - name: "2026: base fee + aged inventory surcharge"
+      effective_from: 2026-01-15
+      peak_months: [10, 11, 12]
+      peak_add_per_cuft: 1.62
+      bands:
+        - {min_age: 0,   max_age: 180, per_cuft: 0.78}
+        - {min_age: 181, max_age: 210, per_cuft: 1.28}
+        - {min_age: 211, max_age: 240, per_cuft: 1.78}
+        - {min_age: 241, max_age: 270, per_cuft: 2.28}
+        # 271-365 days: the source gives the range 6.23 to 6.68; the middle band is filled in
+        - {min_age: 271, max_age: 300, per_cuft: 6.23}
+        - {min_age: 301, max_age: 330, per_cuft: 6.48}
+        - {min_age: 331, max_age: 365, per_cuft: 6.68}
+        - {min_age: 366, max_age: 455, per_cuft: 7.68, per_unit_alt: 0.30}
+        - {min_age: 456, max_age: null, per_cuft: 8.68, per_unit_alt: 0.35}
+
+    # From 1 Feb 2027: one age-based monthly storage rate. The separate aged
+    # inventory surcharge and storage utilization surcharge are gone.
+    - name: "2027: single age-based storage rate"
+      effective_from: 2027-02-01
+      peak_months: [10, 11, 12]
+      peak_add_per_cuft: 1.62
+      bands:
+        - {min_age: 0,   max_age: 180, per_cuft: 0.78}
+        - {min_age: 181, max_age: 270, per_cuft: 2.78}
+        - {min_age: 271, max_age: 365, per_cuft: 6.68}
+        - {min_age: 366, max_age: 455, per_cuft: 7.68, per_unit_alt: 0.30}
+        - {min_age: 456, max_age: null, per_cuft: 8.68, per_unit_alt: 0.35}
