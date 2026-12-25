@@ -1,0 +1,13 @@
+sku,name,lane,price,unit_cost,amazon_fees,weight_kg,length_cm,width_cm,height_cm,carton_qty
+KT-TOWEL-6,"Cotton kitchen towels, 6-pack",IN-US,18.99,4.1,7.6,0.48,26,18,7,40
+YG-MAT-CORK,Cork yoga mat,IN-US,54.0,14.5,17.9,2.4,62,14,14,8
+CP-BOTTLE-1L,"Copper water bottle, 1 L",IN-US,27.99,6.8,9.9,0.34,27,8,8,36
+SP-BOX-7,"Stainless spice box, 7 bowls",IN-US,32.99,8.2,11.4,0.95,24,24,9,16
+JT-TOTE-L,"Jute tote bag, large",IN-US,16.99,3.4,7.1,0.32,40,35,2,50
+IN-STICK-120,"Incense sticks, 120 count",IN-US,11.99,1.9,5.6,0.21,26,8,6,100
+BP-RUNNER-72,Block-print table runner,IN-US,29.99,6.5,10.3,0.38,34,24,3,30
+CD-SET-3,Scented candle set of 3,CN-US,24.99,5.6,9.2,0.85,28,12,11,24
+PH-STAND-AL,Aluminium phone stand,CN-US,14.99,2.7,6.3,0.19,14,10,8,80
+LD-LAMP-USB,"LED desk lamp, USB",CN-US,34.99,9.8,12.1,0.9,38,16,9,12
+DR-ORG-8,"Drawer organiser, set of 8",CN-US,21.99,5.9,12.4,1.1,36,28,8,10
+WC-CLOCK-12,"Wall clock, 12 inch",CN-US,22.99,5.2,10.6,0.75,32,32,5,12
