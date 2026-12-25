@@ -1,0 +1,40 @@
+# Planning policies.
+#
+# "planned" is the policy this repo recommends and the one `plan` uses.
+# "baseline" models the reactive habit that produces a roughly 60/40
+# sea/air split, so the backtest has something to compare against.
+# Both run through the same code; only these numbers differ.
+
+targets:
+  sea_share: 0.90              # share of shipped units that should go by sea
+
+planned:
+  review_every_days: 7         # look at every SKU once a week
+  sea_every_days: 14           # book sea every two weeks (see docs/logistics-rules.md on cadence)
+  forecast:
+    method: seasonal           # recent level x month-of-year index, stockout days ignored
+    level_weeks: 8
+  safety_z: 1.65               # safety stock: about 95% protection against demand and transit swings
+  min_cover_days: 35           # floor at FBA: Amazon's 28-day low-inventory threshold + a week; safety stock sits on top
+  max_cover_days: 150          # ceiling: stock should sell before it turns 181 days old
+  min_sea_line_days: 7         # skip a sea line smaller than a week of sales; the next booking picks it up
+  air:
+    trigger_cover_days: 14     # fly only if cover would drop below this before sea can land
+    bridge_days: 21            # when flying, cover the gap for this many days at most
+    lot_cover_days: 0          # 0 = fly only the gap
+    margin_check: true         # do not fly a unit whose air premium exceeds its margin
+
+baseline:
+  review_every_days: 7
+  sea_every_days: 28           # one sea booking a month
+  forecast:
+    method: trailing           # plain average of recent sales, no seasonality
+    level_weeks: 4
+  safety_z: 0
+  min_cover_days: 14
+  max_cover_days: 365
+  air:
+    trigger_cover_days: 21     # nervous earlier ...
+    bridge_days: 21
+    lot_cover_days: 21         # ... and flies three weeks of stock each time
+    margin_check: false
