@@ -1,0 +1,77 @@
+# Shipping lanes.
+#
+# ALL NUMBERS HERE ARE DEMO VALUES. Replace them with your forwarder's quotes
+# and your own measured transit times before trusting any output.
+#
+# A lane is one origin country -> one FBA destination. Every lane has an air
+# option and a sea option. Sea is written leg by leg because the route (which
+# port, which transshipment hub, which customs steps) depends on the country
+# pair, and each leg is a place where days get added.
+#
+# Lead time used for planning = sum of the legs + the average of delay_days.
+# The spread of delay_days and the occasional hold are covered by safety
+# stock, and by an air bridge when that is not enough.
+
+lanes:
+  IN-US:
+    origin: "Nhava Sheva (Mumbai), India"
+    destination: "Amazon FBA, United States (East Coast entry)"
+    air:
+      transit_days: 7            # pickup to Amazon dock
+      receive_days: 1            # checked in and sellable
+      delay_days: [0, 2]         # extra days seen in practice: [min, max]
+      cost_per_chargeable_kg: 4.90
+      volumetric_divisor: 6000   # cm3 per kg (1 CBM = 166.7 kg chargeable)
+    sea:
+      legs:
+        - {name: "Factory to port, export clearance", days: 5}
+        - {name: "Vessel cut-off and loading", days: 3}
+        - {name: "Ocean: Nhava Sheva to Colombo (transshipment)", days: 6}
+        - {name: "Ocean: Colombo to New York / New Jersey", days: 22}
+        - {name: "US customs clearance and port pickup", days: 4}
+        - {name: "Truck to Amazon fulfilment centre", days: 3}
+        - {name: "Amazon check-in until sellable", days: 5}
+      delay_days: [0, 10]        # ordinary spread: weather, congestion, check-in queues
+      hold_chance: 0.08          # share of sea shipments held up: customs exam or rolled booking
+      hold_days: [7, 14]         # extra days when that happens
+      lcl_cost_per_cbm: 255      # door to door, less than a container
+      containers:                # full-container options, door to door
+        - {name: "20GP", usable_cbm: 28, cost: 5900}
+        - {name: "40HQ", usable_cbm: 65, cost: 11200}
+    compliance:                  # checklist only; confirm with your customs broker
+      - "India export: IEC registered, shipping bill filed, commercial invoice and packing list match the cartons"
+      - "US import: you (or your agent) are the Importer of Record with a customs bond. Amazon does not act as importer"
+      - "US sea freight: Importer Security Filing (ISF 10+2) lodged at least 24 hours before loading at origin"
+      - "Duty: HTS code and duty rate per SKU confirmed for the ship date (rates change; not modelled here)"
+      - "Amazon inbound: shipment created in Seller Central before dispatch, FBA box labels on every carton"
+
+  CN-US:
+    origin: "Yantian (Shenzhen), China"
+    destination: "Amazon FBA, United States (West Coast entry)"
+    air:
+      transit_days: 7
+      receive_days: 1
+      delay_days: [0, 2]
+      cost_per_chargeable_kg: 4.40
+      volumetric_divisor: 6000
+    sea:
+      legs:
+        - {name: "Factory to port, export clearance", days: 3}
+        - {name: "Vessel cut-off and loading", days: 3}
+        - {name: "Ocean: Yantian to Los Angeles / Long Beach", days: 16}
+        - {name: "US customs clearance and port pickup", days: 4}
+        - {name: "Truck or rail to Amazon fulfilment centre", days: 4}
+        - {name: "Amazon check-in until sellable", days: 5}
+      delay_days: [0, 10]        # ordinary spread: weather, congestion, check-in queues
+      hold_chance: 0.08          # share of sea shipments held up: customs exam or rolled booking
+      hold_days: [7, 14]         # extra days when that happens
+      lcl_cost_per_cbm: 215
+      containers:
+        - {name: "20GP", usable_cbm: 28, cost: 4900}
+        - {name: "40HQ", usable_cbm: 65, cost: 9400}
+    compliance:
+      - "China export: export declaration filed by a licensed exporter or agent, invoice and packing list match the cartons"
+      - "US import: you (or your agent) are the Importer of Record with a customs bond. Amazon does not act as importer"
+      - "US sea freight: Importer Security Filing (ISF 10+2) lodged at least 24 hours before loading at origin"
+      - "Duty: HTS code and duty rate per SKU confirmed for the ship date (rates change; not modelled here)"
+      - "Amazon inbound: shipment created in Seller Central before dispatch, FBA box labels on every carton"
