@@ -8,7 +8,7 @@ Air costs 3 to 4 times as much, but it lands in about a week. Sea is cheap and t
 
 Everything here runs on made-up data. The SKUs, sales, freight rates and transit times are all invented.
 
-![The report](docs/screenshots/overview.png)
+<!-- Screenshots live in docs/screenshots/, regenerate with: python -m fba_planner report && python scripts/make_screenshots.py -->
 
 ## What's real and what's simulated
 
@@ -63,7 +63,7 @@ The backtest replays the last 52 weeks of fake demand twice. Once the reactive w
 | Average stock in transit, at cost | $211,449 | $325,265 |
 | Freight + storage + lost margin | $766,237 | $462,139 |
 
-![The backtest](docs/screenshots/backtest.png)
+> Run `python -m fba_planner backtest` to print the table above to your terminal, or `python -m fba_planner report` to get the same thing as an HTML page with charts.
 
 Before you read too much into it:
 
@@ -75,7 +75,7 @@ Before you read too much into it:
 
 `python -m fba_planner plan` reads the current stock and what's already on the way, and says what to ship, how, and why.
 
-![The shipment plan](docs/screenshots/plan.png)
+> Run `python -m fba_planner plan` to print the table above to your terminal, or `python -m fba_planner report` for the HTML version with a stock projection chart.
 
 I set up the fake stock position so every case shows up once:
 
@@ -91,7 +91,7 @@ This first plan is only 86% sea, under the 90% target. It starts from a reactive
 
 `python -m fba_planner aged` checks every lot on hand against the forecast, oldest first, and flags what will still be there on day 181.
 
-![Aged stock](docs/screenshots/aged.png)
+> Run `python -m fba_planner aged` to print this table to your terminal.
 
 About the fees: the storage table uses Amazon's US rates for standard-size items, both the 2026 one and the new one that starts on 1 February 2027. I took the numbers from a summary of Amazon's fee pages, not from Seller Central itself. Check them for your own size tier before using this on real stock. The low-inventory fee isn't priced at all, the backtest only counts the days a SKU sat under 28 days of supply.
 
